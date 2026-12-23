@@ -8,7 +8,11 @@ An immersive luxury footwear storefront featuring cinematic scroll-driven produc
 
 ![Scroll animation and product collection](docs/media/demo.gif)
 
-[Watch the full demo (MP4)](docs/media/demo.mp4)
+
+
+https://github.com/user-attachments/assets/698fb703-92a6-4c0b-800a-34b69ca2dd65
+
+
 
 ## Features
 
