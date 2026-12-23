@@ -2,9 +2,6 @@
 
 An immersive luxury footwear storefront featuring cinematic scroll-driven product storytelling and an integrated shopping experience.
 
-![Vellmont homepage](docs/media/homepage.png)
-
-## Demo
 
 https://github.com/user-attachments/assets/698fb703-92a6-4c0b-800a-34b69ca2dd65
 
