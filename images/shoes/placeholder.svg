@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#181818"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfbe84"/>
+      <stop offset="50%" stop-color="#c9a46a"/>
+      <stop offset="100%" stop-color="#9d7841"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="url(#bgGlow)"/>
+
+  <!-- Subtle grid texture -->
+  <line x1="0" y1="300" x2="800" y2="300" stroke="#1f1f1f" stroke-width="0.5"/>
+  <line x1="400" y1="0" x2="400" y2="600" stroke="#1f1f1f" stroke-width="0.5"/>
+
+  <!-- Outer frame -->
+  <rect x="36" y="36" width="728" height="528" fill="none" stroke="#25221d" stroke-width="1"/>
+  <rect x="44" y="44" width="712" height="512" fill="none" stroke="#c9a46a" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- Corner accents -->
+  <path d="M40 54 L40 40 L54 40" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+  <path d="M760 54 L760 40 L746 40" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+  <path d="M40 546 L40 560 L54 560" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+  <path d="M760 546 L760 560 L746 560" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+
+  <!-- Center Emblem: Stylized Footwear Silhouette -->
+  <g transform="translate(400, 240)">
+    <!-- Shield / Diamond aura -->
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#c9a46a" stroke-opacity="0.12" stroke-width="1"/>
+    <circle cx="0" cy="0" r="56" fill="none" stroke="#c9a46a" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 4"/>
+
+    <!-- Minimal Oxford Silhouette -->
+    <path d="M-42 8 C-36 -4 -20 -18 6 -16 C22 -14 34 -4 44 4 C48 8 50 14 46 16 C38 20 20 22 -6 22 C-26 22 -38 18 -42 12 Z" 
+          fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Sole & Heel -->
+    <path d="M-42 12 L-42 18 L-22 18 L-18 14 L28 14 L44 16 L42 20 L-6 24 L-42 22 Z"
+          fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-opacity="0.8"/>
+    <!-- Lacing detail -->
+    <path d="M-4 -8 L4 -6 M-6 -4 L2 -2 M-8 0 L0 2" stroke="url(#goldGrad)" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Typography -->
+  <!-- Brand Name -->
+  <text x="400" y="375" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="28" font-weight="500" letter-spacing="8" fill="url(#goldGrad)">VELLMONT</text>
+
+  <!-- Subtitle -->
+  <text x="400" y="405" text-anchor="middle" font-family="'Inter', -apple-system, sans-serif" font-size="11" font-weight="400" letter-spacing="4" fill="#8f8576">HANDCRAFTED LEATHER</text>
+
+  <!-- Badge label -->
+  <g transform="translate(400, 442)">
+    <rect x="-70" y="-12" width="140" height="24" rx="2" fill="#141414" stroke="#2d2820" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9.5" font-weight="500" letter-spacing="2" fill="#bfa379">IMAGE COMING SOON</text>
+  </g>
+</svg>

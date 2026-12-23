@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In | Vellmont</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="signin.css">
+</head>
+<body class="auth-page">
+
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  </svg>
+
+  <div class="floor"></div>
+
+  <!-- video chhupi rehti hai, canvas mein character dikhta hai -->
+  <video id="bg" class="src-video" src="character.mp4" muted playsinline autoplay></video>
+  <canvas id="stage" class="stage"></canvas>
+
+  <div class="back">VELLMONT</div>
+
+  <main class="auth-wrap">
+    <section id="auth-card" class="auth-card" data-mode="register">
+
+      <h2>
+        <span class="only-register">Register now</span>
+        <span class="only-signin">Welcome back</span>
+      </h2>
+      <p class="sub">
+        <span class="only-register">Create your account to get started</span>
+        <span class="only-signin">Sign in to continue</span>
+      </p>
+
+      <form id="auth-form" novalidate>
+        <label class="field only-register">
+          <svg class="ico"><use href="#i-user"/></svg>
+          <input type="text" name="name" placeholder="Full name" autocomplete="name">
+        </label>
+
+        <label class="field">
+          <svg class="ico"><use href="#i-mail"/></svg>
+          <input type="email" name="email" placeholder="Email address" autocomplete="email">
+        </label>
+
+        <label class="field">
+          <svg class="ico"><use href="#i-lock"/></svg>
+          <input type="password" name="password" placeholder="Password" autocomplete="current-password">
+        </label>
+
+        <label class="field only-register">
+          <svg class="ico"><use href="#i-lock"/></svg>
+          <input type="password" name="confirm" placeholder="Confirm password" autocomplete="new-password">
+        </label>
+
+        <button class="auth-btn" type="submit">
+          <span class="only-register">Sign up</span>
+          <span class="only-signin">Sign in</span>
+        </button>
+        <p id="auth-status" class="auth-status"></p>
+      </form>
+
+      <p class="switch only-register">Already have an account? <a href="#" data-switch="signin">Sign in</a></p>
+      <p class="switch only-signin">New here? <a href="#" data-switch="register">Register now</a></p>
+    </section>
+  </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="db.js"></script>
+<script src="signin.js"></script>
+  
+</body>
+</html>

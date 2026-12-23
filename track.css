@@ -1,0 +1,1006 @@
+/* =============================================================================
+   VELLMONT — track.css
+   Order Tracking Page: luxury near-black background, gold accent, Playfair headings
+   Loaded after style.css and nav-shop.css
+   ============================================================================= */
+
+/* ── Page base ─────────────────────────────────────────────────────────────── */
+.track-page {
+  background: #080808;
+  min-height: 100vh;
+}
+
+/* ── Hero Search Section ───────────────────────────────────────────────────── */
+.track-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 120px 5vw 80px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle radial gold glow behind the form */
+.track-hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(ellipse at center, rgba(201,164,106,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.track-hero-inner {
+  position: relative;
+  max-width: 660px;
+  width: 100%;
+  text-align: center;
+}
+
+.track-hero .eyebrow {
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  animation: trackFadeUp 0.7s 0.1s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.track-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 18px;
+  line-height: 1.15;
+  animation: trackFadeUp 0.7s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.track-lead {
+  font-size: 0.96rem;
+  color: #8a8378;
+  line-height: 1.65;
+  max-width: 480px;
+  margin: 0 auto 44px;
+  animation: trackFadeUp 0.7s 0.3s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+/* ── Search Form ───────────────────────────────────────────────────────────── */
+.track-search-form {
+  animation: trackFadeUp 0.7s 0.4s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.track-input-wrap {
+  display: flex;
+  border: 1px solid rgba(201,164,106,0.3);
+  background: #0d0d0d;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.track-input-wrap:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,164,106,0.08), 0 8px 40px rgba(201,164,106,0.1);
+}
+
+.track-input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 18px 22px;
+  outline: none;
+  text-transform: uppercase;
+  caret-color: var(--gold);
+}
+
+.track-input::placeholder {
+  color: #4a453f;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-weight: 300;
+}
+
+.track-btn {
+  background: var(--gold);
+  color: #111;
+  border: 0;
+  padding: 0 32px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.25s ease, transform 0.2s ease;
+  flex-shrink: 0;
+  min-width: 110px;
+  justify-content: center;
+}
+
+.track-btn:hover {
+  background: #e0bb82;
+}
+
+.track-btn:active {
+  transform: scale(0.98);
+}
+
+.track-btn-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.track-btn[aria-busy="true"] .track-btn-text { display: none; }
+.track-btn[aria-busy="true"] .track-btn-icon { display: none; }
+
+.track-btn[aria-busy="true"]::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0,0,0,0.3);
+  border-top-color: #111;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.track-input-hint {
+  font-size: 0.73rem;
+  color: #4a453f;
+  margin: 10px 0 0;
+  letter-spacing: 0.04em;
+}
+
+.track-error {
+  font-size: 0.82rem;
+  color: #e07070;
+  margin: 10px 0 0;
+  min-height: 1.2rem;
+  letter-spacing: 0.02em;
+}
+
+/* ── Thin Divider Line ─────────────────────────────────────────────────────── */
+.track-hero-inner::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 40px auto 0;
+  opacity: 0.35;
+}
+
+/* ── Loading State ─────────────────────────────────────────────────────────── */
+.track-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 80px 5vw;
+}
+
+.track-loading-inner {
+  text-align: center;
+}
+
+.track-spinner {
+  width: 48px;
+  height: 48px;
+  border: 2px solid rgba(201,164,106,0.15);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+  margin: 0 auto 20px;
+}
+
+.track-loading-text {
+  color: #8a8378;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+}
+
+/* ── Not-Found / Error States ──────────────────────────────────────────────── */
+.track-not-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 80px 5vw;
+}
+
+.track-state-inner {
+  text-align: center;
+  max-width: 520px;
+}
+
+.track-state-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+}
+
+.track-state-icon--warn {
+  background: rgba(224,112,112,0.1);
+  border: 1px solid rgba(224,112,112,0.3);
+}
+
+.track-state-icon--warn svg {
+  width: 28px;
+  height: 28px;
+  stroke: #e07070;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.track-state-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+
+.track-state-desc {
+  font-size: 0.9rem;
+  color: #8a8378;
+  line-height: 1.65;
+  margin: 0 0 32px;
+}
+
+.track-state-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.track-try-again-btn {
+  padding: 12px 28px !important;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid #333;
+  color: #b0a89d;
+  padding: 12px 24px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.25s, color 0.25s;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-ghost svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* ── Result Panel ──────────────────────────────────────────────────────────── */
+.track-result {
+  padding: 100px 5vw 60px;
+  animation: trackFadeUp 0.6s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.track-result-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Result Header */
+.track-result-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #1e1e1e;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.track-result-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.track-id-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.track-result-id {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--text);
+  margin: 0;
+  letter-spacing: 0.08em;
+}
+
+/* Copy button */
+.track-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(201,164,106,0.08);
+  border: 1px solid rgba(201,164,106,0.25);
+  color: var(--gold);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.track-copy-btn:hover {
+  background: rgba(201,164,106,0.15);
+  border-color: var(--gold);
+}
+
+.track-copy-btn svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.track-copy-btn.copied {
+  background: rgba(126,211,155,0.1);
+  border-color: rgba(126,211,155,0.4);
+  color: #7ed39b;
+}
+
+.copy-label { line-height: 1; }
+
+/* Status chip */
+.track-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #141414;
+  border: 1px solid #252525;
+  padding: 10px 18px;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.track-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* Status dot colors */
+.track-status-dot.placed    { background: #6a9bd4; }
+.track-status-dot.confirmed { background: #a88df5; }
+.track-status-dot.packed    { background: #d4a44c; }
+.track-status-dot.shipped   { background: #5bbcd4; }
+.track-status-dot.out_for_delivery { background: #f5b84c; animation: pulse-dot 1.4s ease infinite; }
+.track-status-dot.delivered { background: #7ed39b; }
+.track-status-dot.cancelled { background: #e07070; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(1.35); }
+}
+
+/* ── Order Meta Grid ───────────────────────────────────────────────────────── */
+.track-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1px;
+  background: #181818;
+  border: 1px solid #181818;
+  margin-bottom: 40px;
+}
+
+.track-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  background: #0e0e0e;
+}
+
+.track-meta-label {
+  font-size: 0.67rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #5a5450;
+}
+
+.track-meta-val {
+  font-size: 0.92rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ── Timeline ──────────────────────────────────────────────────────────────── */
+.track-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin: 0 0 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.track-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 32px;
+}
+
+/* Vertical progress line */
+.track-timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: #222;
+}
+
+.track-timeline-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 30px 28px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.track-timeline-item.tl-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Dot */
+.track-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -32px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1e1e1e;
+  border: 1.5px solid #333;
+  transition: all 0.4s ease;
+  z-index: 1;
+}
+
+/* Done step — gold filled dot with checkmark */
+.track-timeline-item.tl-done::before {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201,164,106,0.12);
+}
+
+/* Current (active) step — pulsing gold ring */
+.track-timeline-item.tl-current::before {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201,164,106,0.2);
+  animation: timeline-pulse 2s ease infinite;
+}
+
+/* Future steps — dim dot */
+.track-timeline-item.tl-future::before {
+  background: #111;
+  border-color: #2a2a2a;
+}
+
+/* Cancelled */
+.track-timeline-item.tl-cancelled::before {
+  background: rgba(224,112,112,0.2);
+  border-color: #e07070;
+}
+
+@keyframes timeline-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(201,164,106,0.2); }
+  50%       { box-shadow: 0 0 0 8px rgba(201,164,106,0.05); }
+}
+
+/* Progress line fill between done steps */
+.track-timeline-item.tl-done + .track-timeline-item::after,
+.track-timeline-item.tl-done::after {
+  content: '';
+  position: absolute;
+  left: -32px;
+  top: 4px;
+  width: 1px;
+  height: 100%;
+  background: var(--gold);
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.track-tl-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+  transition: color 0.3s;
+}
+
+.tl-done .track-tl-status,
+.tl-current .track-tl-status {
+  color: var(--gold);
+}
+
+.tl-future .track-tl-status {
+  color: #3a3530;
+}
+
+.tl-cancelled .track-tl-status {
+  color: #e07070;
+}
+
+.track-tl-note {
+  font-size: 0.78rem;
+  color: #6a6460;
+  margin: 0 0 4px;
+  line-height: 1.5;
+}
+
+.track-tl-time {
+  font-size: 0.72rem;
+  color: #4a453f;
+  letter-spacing: 0.04em;
+}
+
+.tl-done .track-tl-time,
+.tl-current .track-tl-time {
+  color: #8a8378;
+}
+
+/* ── Action Row ────────────────────────────────────────────────────────────── */
+.track-action-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid #1a1a1a;
+  flex-wrap: wrap;
+}
+
+.track-new-search-btn {
+  padding: 12px 28px !important;
+  font-size: 0.78rem !important;
+}
+
+.track-wa-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #1a3c1e;
+  border: 1px solid #2a5c2f;
+  color: #4ade80;
+  padding: 12px 22px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  border-radius: 2px;
+}
+
+.track-wa-share:hover {
+  background: #22502a;
+  border-color: #4ade80;
+}
+
+.track-wa-share svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ── "My Orders" inline panel inside profile drawer ───────────────────────── */
+.panel-orders-wrap {
+  animation: trackFadeUp 0.35s ease both;
+}
+
+.panel-orders-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.panel-orders-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.panel-back-btn {
+  background: none;
+  border: 0;
+  color: #9a9184;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+
+.panel-back-btn:hover { color: var(--gold); }
+
+.panel-order-card {
+  background: #111;
+  border: 1px solid #1e1e1e;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border-radius: 2px;
+  transition: border-color 0.25s;
+}
+
+.panel-order-card:hover {
+  border-color: rgba(201,164,106,0.25);
+}
+
+.panel-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+
+.panel-order-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin: 0;
+  flex: 1;
+}
+
+.panel-order-status {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.panel-status-placed    { color: #6a9bd4; background: rgba(106,155,212,0.1); border: 1px solid rgba(106,155,212,0.2); }
+.panel-status-confirmed { color: #a88df5; background: rgba(168,141,245,0.1); border: 1px solid rgba(168,141,245,0.2); }
+.panel-status-packed    { color: #d4a44c; background: rgba(212,164,76,0.1);  border: 1px solid rgba(212,164,76,0.2); }
+.panel-status-shipped   { color: #5bbcd4; background: rgba(91,188,212,0.1);  border: 1px solid rgba(91,188,212,0.2); }
+.panel-status-out_for_delivery { color: #f5b84c; background: rgba(245,184,76,0.1); border: 1px solid rgba(245,184,76,0.2); }
+.panel-status-delivered { color: #7ed39b; background: rgba(126,211,155,0.1); border: 1px solid rgba(126,211,155,0.2); }
+.panel-status-cancelled { color: #e07070; background: rgba(224,112,112,0.1); border: 1px solid rgba(224,112,112,0.2); }
+
+.panel-order-meta {
+  font-size: 0.75rem;
+  color: #6a6460;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.panel-order-tracking {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #1a1a1a;
+}
+
+.panel-order-tid {
+  font-family: 'Inter', monospace;
+  font-size: 0.73rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.panel-track-link {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 1px solid rgba(201,164,106,0.3);
+  transition: all 0.2s;
+  border-radius: 2px;
+}
+
+.panel-track-link:hover {
+  background: rgba(201,164,106,0.1);
+  border-color: var(--gold);
+}
+
+.panel-orders-empty {
+  text-align: center;
+  padding: 28px 0;
+}
+
+.panel-orders-empty svg {
+  width: 36px;
+  height: 36px;
+  stroke: #2a2520;
+  fill: none;
+  stroke-width: 1.4;
+  margin-bottom: 12px;
+}
+
+.panel-orders-empty p {
+  font-size: 0.85rem;
+  color: #4a4540;
+  line-height: 1.5;
+  margin: 0 0 18px;
+}
+
+.panel-orders-loading {
+  text-align: center;
+  padding: 24px 0;
+}
+
+.panel-orders-spinner {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid rgba(201,164,106,0.15);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 10px;
+}
+
+.panel-orders-loading p {
+  font-size: 0.8rem;
+  color: #5a5450;
+}
+
+/* ── Confirmation Screen (inside buy modal) ────────────────────────────────── */
+.order-confirm-screen {
+  text-align: center;
+  padding: 8px 0 4px;
+  animation: trackFadeUp 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.order-confirm-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(126,211,155,0.1);
+  border: 1.5px solid rgba(126,211,155,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.order-confirm-icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: #7ed39b;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.order-confirm-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.order-confirm-subtitle {
+  font-size: 0.83rem;
+  color: #8a8378;
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+
+.order-confirm-tracking-box {
+  background: #0e0e0e;
+  border: 1px solid rgba(201,164,106,0.25);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  border-radius: 2px;
+}
+
+.order-confirm-tracking-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.order-confirm-tracking-id {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  color: var(--text);
+  letter-spacing: 0.1em;
+  margin: 0;
+  word-break: break-all;
+}
+
+.order-confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-confirm-copy-btn {
+  background: rgba(201,164,106,0.1);
+  border: 1px solid rgba(201,164,106,0.3);
+  color: var(--gold);
+  padding: 11px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s;
+  width: 100%;
+  border-radius: 2px;
+}
+
+.order-confirm-copy-btn:hover { background: rgba(201,164,106,0.18); border-color: var(--gold); }
+.order-confirm-copy-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.order-confirm-track-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--gold);
+  color: #111;
+  text-decoration: none;
+  padding: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.25s;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 2px;
+}
+
+.order-confirm-track-btn:hover { background: #e0bb82; }
+.order-confirm-track-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.order-confirm-wa-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #1a3c1e;
+  border: 1px solid #2a5c2f;
+  color: #4ade80;
+  text-decoration: none;
+  padding: 11px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.25s;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 2px;
+}
+
+.order-confirm-wa-btn:hover { background: #22502a; border-color: #4ade80; }
+.order-confirm-wa-btn svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+
+/* ── Animations ────────────────────────────────────────────────────────────── */
+@keyframes trackFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .track-hero { padding: 100px 5vw 60px; }
+  .track-btn { padding: 0 20px; min-width: 80px; font-size: 0.72rem; }
+  .track-result-header { flex-direction: column; }
+  .track-id-row { flex-wrap: wrap; }
+  .track-action-row { flex-direction: column; align-items: stretch; }
+  .track-wa-share, .track-new-search-btn { text-align: center; justify-content: center; width: 100%; }
+  .track-result { padding: 90px 5vw 40px; }
+}
+
+/* ── Reduced-motion override ───────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .track-hero .eyebrow,
+  .track-hero h1,
+  .track-lead,
+  .track-search-form,
+  .track-result,
+  .panel-orders-wrap,
+  .order-confirm-screen,
+  .track-timeline-item {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .track-status-dot,
+  .track-timeline-item.tl-current::before,
+  .track-spinner,
+  .panel-orders-spinner,
+  .track-btn[aria-busy="true"]::after {
+    animation: none !important;
+  }
+  .track-timeline-item { opacity: 1; transform: none; }
+}

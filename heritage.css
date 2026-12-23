@@ -1,0 +1,520 @@
+/* =====================================================
+   VELLMONT HERITAGE SECTION ENHANCEMENTS (heritage.css)
+   - Stats Strip (Animated Count-Up)
+   - Craft Process (4 Steps with Line & Gold SVG Icons)
+   - Story Split Block (Offset Gold Border & Slow Zoom)
+   - Frequently Asked Questions Accordion (+ to - morph)
+   ===================================================== */
+
+/* Overall Heritage Section Wrapper */
+.story.section {
+  padding: 16vh 8vw 18vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Keep top heading centered & spacious */
+.story .lead {
+  margin-bottom: 5rem;
+}
+
+/* ---------- 1. STATS STRIP ---------- */
+.heritage-stats-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #101010;
+  border: 1px solid #222222;
+  padding: 44px 30px;
+  margin-bottom: 7rem;
+  position: relative;
+  box-shadow: 0 16px 45px rgba(0,0,0,.5);
+}
+
+.heritage-stat-col {
+  flex: 1;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.stat-number-wrap {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+  font-weight: 400;
+  color: var(--gold, #c9a46a);
+  line-height: 1.1;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9f9689;
+  font-weight: 400;
+  display: block;
+}
+
+.heritage-stat-divider {
+  width: 1px;
+  height: 54px;
+  background: rgba(201, 164, 106, 0.25);
+  flex-shrink: 0;
+}
+
+/* ---------- 2. CRAFT PROCESS ---------- */
+.heritage-process-section {
+  margin-bottom: 8rem;
+  text-align: center;
+}
+
+.process-heading-wrap {
+  margin-bottom: 4.5rem;
+}
+
+.process-heading-wrap h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  color: var(--text, #f3ece1);
+  letter-spacing: 0.05em;
+  margin-top: 6px;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  position: relative;
+}
+
+/* Connecting line behind step cards on desktop */
+.process-grid::before {
+  content: "";
+  position: absolute;
+  top: 48px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 164, 106, 0.4) 15%, rgba(201, 164, 106, 0.4) 85%, transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.process-card {
+  background: #121212;
+  border: 1px solid #242424;
+  padding: 36px 24px 30px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+.process-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.process-card:hover {
+  border-color: var(--gold, #c9a46a);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,.6);
+}
+
+.process-icon-wrap {
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #0b0b0b;
+  border: 1px solid rgba(201, 164, 106, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold, #c9a46a);
+  transition: all 0.35s ease;
+}
+
+.process-card:hover .process-icon-wrap {
+  background: rgba(201, 164, 106, 0.12);
+  border-color: var(--gold, #c9a46a);
+  transform: scale(1.1);
+}
+
+.process-icon-wrap svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.process-step-num {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: var(--gold, #c9a46a);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.process-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.18rem;
+  color: var(--text, #f3ece1);
+  font-weight: 400;
+  margin-bottom: 12px;
+  letter-spacing: 0.03em;
+}
+
+.process-card p {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #9f9689;
+  margin: 0;
+}
+
+/* ---------- 3. STORY SPLIT BLOCK ---------- */
+.heritage-story-split {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 70px;
+  align-items: center;
+  margin-bottom: 9rem;
+  text-align: left;
+}
+
+.story-image-col {
+  position: relative;
+  padding: 16px;
+}
+
+.story-image-offset-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 32px;
+  bottom: 32px;
+  border: 1px solid var(--gold, #c9a46a);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.65;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.story-image-col:hover .story-image-offset-border {
+  transform: translate(-4px, -4px);
+  opacity: 1;
+}
+
+.story-image-container {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  border: 1px solid #222222;
+  background: #141414;
+  aspect-ratio: 4/3;
+  margin: 16px 0 0 16px;
+}
+
+.story-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.05) brightness(0.95);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.85s ease;
+}
+
+.story-image-col:hover .story-image-container img {
+  transform: scale(1.06);
+  filter: contrast(1.1) brightness(1.02);
+}
+
+.story-text-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.story-text-col .eyebrow {
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.story-text-col h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.6vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text, #f3ece1);
+  margin-bottom: 22px;
+}
+
+.story-text-col .story-lead-p {
+  font-size: 0.98rem;
+  line-height: 1.8;
+  color: #b5aca0;
+  margin-bottom: 18px;
+}
+
+.story-text-col .story-sub-p {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: #8f867a;
+  margin-bottom: 28px;
+}
+
+.story-signature-box {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.story-signature-box p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--gold, #c9a46a);
+  margin: 0;
+}
+
+.story-signature-box span {
+  font-size: 0.76rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #726b61;
+}
+
+/* ---------- 4. FAQs ACCORDION ---------- */
+.heritage-faq-section {
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.faq-header-wrap {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.faq-header-wrap h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 400;
+  color: var(--text, #f3ece1);
+  letter-spacing: 0.05em;
+  margin-top: 6px;
+}
+
+.faq-accordion-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-accordion-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s ease;
+}
+
+.faq-accordion-item:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.faq-accordion-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 24px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  color: var(--text, #f3ece1);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  text-align: left;
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease;
+  outline: none;
+}
+
+.faq-accordion-btn:hover {
+  color: var(--gold, #c9a46a);
+}
+
+.faq-accordion-btn:focus-visible {
+  outline: 1px solid var(--gold, #c9a46a);
+  outline-offset: 4px;
+}
+
+/* Rotating + / - Icon */
+.faq-toggle-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 164, 106, 0.3);
+  color: var(--gold, #c9a46a);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.faq-accordion-btn:hover .faq-toggle-icon {
+  border-color: var(--gold, #c9a46a);
+  background: rgba(201, 164, 106, 0.08);
+}
+
+.faq-toggle-icon svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Rotate icon into "-" (x/minus) when active */
+.faq-accordion-item.active .faq-accordion-btn {
+  color: var(--gold, #c9a46a);
+}
+
+.faq-accordion-item.active .faq-toggle-icon {
+  transform: rotate(45deg);
+  border-color: var(--gold, #c9a46a);
+  background: rgba(201, 164, 106, 0.15);
+}
+
+/* Accordion Smooth Height Transition */
+.faq-content-pane {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-accordion-item.active .faq-content-pane {
+  grid-template-rows: 1fr;
+}
+
+.faq-content-inner {
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.faq-accordion-item.active .faq-content-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.faq-answer-text {
+  padding: 0 8px 24px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #9f9689;
+  margin: 0;
+}
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+@media (max-width: 960px) {
+  .heritage-stats-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding: 36px 20px;
+    margin-bottom: 5.5rem;
+  }
+
+  .heritage-stat-divider {
+    display: none;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .process-grid::before {
+    display: none;
+  }
+
+  .heritage-story-split {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    margin-bottom: 6.5rem;
+  }
+
+  .story-image-col {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .story.section {
+    padding: 12vh 6vw 14vh;
+  }
+
+  .heritage-stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+    padding: 28px 14px;
+    margin-bottom: 4.5rem;
+  }
+
+  .stat-number-wrap {
+    font-size: 2.2rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .story-image-offset-border {
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .story-image-container {
+    margin: 10px 0 0 10px;
+  }
+
+  .faq-accordion-btn {
+    font-size: 1.05rem;
+    padding: 20px 4px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .process-card,
+  .story-image-container img,
+  .faq-content-pane,
+  .faq-content-inner,
+  .faq-toggle-icon {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
